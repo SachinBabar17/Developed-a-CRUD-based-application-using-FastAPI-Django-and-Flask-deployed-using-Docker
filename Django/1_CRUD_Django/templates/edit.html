@@ -1,0 +1,8 @@
+<h2>Edit User</h2>
+<form method="post">
+  {% csrf_token %}
+  <input name="name" value="{{user.name}}">
+  <input name="email" value="{{user.email}}">
+  <input name="age" value="{{user.age}}">
+  <button>Update</button>
+</form>

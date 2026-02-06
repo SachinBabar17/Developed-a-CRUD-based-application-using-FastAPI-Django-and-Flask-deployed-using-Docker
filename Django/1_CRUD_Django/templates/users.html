@@ -1,0 +1,19 @@
+<h2>Create User</h2>
+<form method="post" action="/add/">
+  {% csrf_token %}
+  <input name="name" placeholder="Name" required>
+  <input name="email" placeholder="Email" required>
+  <input name="age" placeholder="Age" required>
+  <button>Create</button>
+</form>
+
+<hr>
+<h2>All Users</h2>
+{% for u in users %}
+{{ u.name }} ({{ u.email }}) |
+<a href="/edit/{{u.id}}/">Edit</a> |
+<a href="/delete/{{u.id}}/">Delete</a><br>
+{% endfor %}
+
+<hr>
+<a href="/api/users/">JSON API</a>
